@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SUZUNE</title>
+<meta name="apple-mobile-web-app-title" content="SUZUNE">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-512.png">
+<style>
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#150840; color:#f6f1ff;
+         font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; line-height:1.8; }
+  main { max-width:420px; padding:24px; text-align:center; }
+  img { width:160px; height:160px; border-radius:36px; }
+  h1 { font-size:20px; margin:18px 0 6px; }
+  ol { text-align:left; font-size:15px; padding-left:1.4em; margin:14px 0 22px; }
+  a.go { display:block; background:#9084f0; color:#150840; font-weight:800; font-size:17px; padding:14px; border-radius:14px; text-decoration:none; }
+  p.small { font-size:13px; color:#b9b1e8; }
+  #setup { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-512.png" alt="SUZUNE">
+  <!-- ふつうに開いた時は、すぐSUZUNEへ移る。?setup=1 を付けて開いた時だけ、ホーム画面に置く手順を見せる -->
+  <div id="moving"><p class="small">SUZUNE を開いています</p></div>
+  <div id="setup">
+    <h1>ホーム画面に置く</h1>
+    <ol>
+      <li>画面の下にある共有ボタンを押す</li>
+      <li>「ホーム画面に追加」を選ぶ</li>
+      <li>右上の「追加」を押す</li>
+    </ol>
+    <a class="go" id="go">いますぐ SUZUNE を開く</a>
+    <p class="small">ホーム画面のアイコンを押すと、SUZUNE がそのまま開きます。</p>
+  </div>
+</main>
+<script>
+  // SUZUNE の画面。開けるのは作成者本人だけ（Google のログインで守られている）
+  var APP = 'https://script.google.com/macros/s/AKfycbyx-sJKSOwYVAEK501MggXUwsDu9TNOEPt_LcA82ssJo72mUVuWrrncz5reHpopWBmC/exec';
+  document.getElementById('go').href = APP;
+  if (/[?&]setup=1/.test(location.search)) {
+    document.getElementById('moving').style.display = 'none';
+    document.getElementById('setup').style.display = 'block';
+    // ホーム画面には「いま表示している場所」が登録されるので、手順を出すための印を外しておく。
+    // こうすると、アイコンから開いた時は手順を出さずに SUZUNE へ移る。
+    history.replaceState(null, '', location.pathname);
+  } else {
+    location.replace(APP);
+  }
+</script>
+</body>
+</html>
